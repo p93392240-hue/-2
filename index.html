@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>УчиКа — Учимся играя!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+ 
+  <!-- decorative floating shapes, fixed across whole page -->
+  <div class="bg-deco" aria-hidden="true">
+    <span class="deco deco--star" style="--x:6%; --y:18%; --d:0s;">⭐</span>
+    <span class="deco deco--star" style="--x:88%; --y:12%; --d:1.2s;">✨</span>
+    <span class="deco deco--star" style="--x:92%; --y:60%; --d:2.1s;">🌟</span>
+    <span class="deco deco--star" style="--x:3%; --y:70%; --d:0.6s;">💫</span>
+    <span class="deco deco--star" style="--x:50%; --y:6%; --d:1.8s;">⭐</span>
+  </div>
+ 
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="#top" class="logo">
+        <span class="logo__icon">🦉</span>
+        <span class="logo__text">УчиКа</span>
+      </a>
+      <nav class="nav">
+        <a href="#games" class="nav__link">Игры</a>
+        <a href="#progress" class="nav__link">Прогресс</a>
+        <a href="#about" class="nav__link">О сайте</a>
+      </nav>
+    </div>
+  </header>
+<section class="promo-banner"><div class="banner-track">🎉 Новые задания • 🎮 8 игр • ⭐ Награды • 🚀 Учись играя</div></section>
+<section class="logo3d-section"><div class="logo3d">🦉</div></section>
+
+<section class="slider-section reveal">
+<h2 class="section-title">Галерея игр</h2>
+<div class="slider-wrap">
+<button id="prevSlide">◀</button>
+<div class="slides">
+<img class="slide active" src="images/ПАМЯТЬ .png">
+<img class="slide" src="images/ЧАСЫ.png">
+<img class="slide" src="images/БУКВЫ.png">
+</div>
+<button id="nextSlide">▶</button>
+</div>
+</section>
+
+<section class="video-section reveal">
+<div class="video-wrapper">
+<video controls muted loop>
+<source src="images/_-.mp4" type="video/mp4">
+</video>
+<div class="video-logo">УчиКа</div>
+</div>
+</section>
+
+<div class="tooltip-fixed">ℹ️<span>Выберите игру для начала</span></div>
+
+ 
+  <!-- HERO -->
+  <section id="top" class="hero">
+    <div class="hero__bg-shapes">
+      <div class="shape shape--circle shape--yellow"></div>
+      <div class="shape shape--circle shape--mint"></div>
+      <div class="shape shape--blob shape--coral"></div>
+      <div class="shape shape--circle shape--blue"></div>
+    </div>
+    <div class="hero__content">
+      <div class="hero__badge">✨ 8 игр · Уровни · Награды</div>
+      <h1 class="hero__title">Учиться — <br><span class="hero__title-accent">это весело!</span></h1>
+      <p class="hero__subtitle">Проходи уровни, собирай звёзды и становись чемпионом знаний вместе с Умкой</p>
+      <div class="hero__cta-row">
+        <a href="#games" class="btn btn--primary">Начать играть 🚀</a>
+        <div class="hero__total-stars">
+          <span class="hero__total-stars-icon">⭐</span>
+          <span>Всего звёзд: <strong id="total-stars-hero">0</strong></span>
+        </div>
+      </div>
+    </div>
+    <div class="hero__mascot">
+      <div class="mascot">
+        <div class="mascot__body">🦉</div>
+        <div class="mascot__bubble">Привет! Я Умка — выбери игру и покажи на что способен!</div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stats__inner">
+      <div class="stat-card">
+        <span class="stat-card__number">8</span>
+        <span class="stat-card__label">игр</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__number">24</span>
+        <span class="stat-card__label">уровня</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__number">∞</span>
+        <span class="stat-card__label">попыток</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__number">100%</span>
+        <span class="stat-card__label">бесплатно</span>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- GAME SELECTION -->
+  <section id="games" class="games-section">
+    <div class="section-header">
+      <span class="section-eyebrow">Выбери приключение</span>
+      <h2 class="section-title">Игротека знаний</h2>
+      <p class="section-sub">У каждой игры три уровня сложности — от лёгкого до мастера!</p>
+    </div>
+    <div class="game-cards">
+ 
+      <div class="game-card" data-game="letters" data-accent="coral" onclick="openLevelSelect('letters')">
+        <div class="game-card__color-bar"></div>
+        <div class="game-card__emoji">🔤</div>
+        <h3 class="game-card__title">Буква дня</h3>
+        <p class="game-card__desc">Угадай пропущенную букву в слове.</p>
+        <div class="game-card__tag">Русский язык</div>
+        <div class="game-card__stars" data-stars-for="letters">☆☆☆</div>
+        <button class="game-card__btn">Играть →</button>
+      </div>
+ 
+      <div class="game-card" data-game="math" data-accent="purple" onclick="openLevelSelect('math')">
+        <div class="game-card__color-bar"></div>
+        <div class="game-card__emoji">🔢</div>
+        <h3 class="game-card__title">Считай-ка</h3>
+        <p class="game-card__desc">Реши примеры быстрее всех!</p>
+        <div class="game-card__tag">Математика</div>
+        <div class="game-card__stars" data-stars-for="math">☆☆☆</div>
+        <button class="game-card__btn">Играть →</button>
+      </div>
+ 
+      <div class="game-card" data-game="nature" data-accent="mint" onclick="openLevelSelect('nature')">
+        <div class="game-card__color-bar"></div>
+        <div class="game-card__emoji">🌿</div>
+        <h3 class="game-card__title">Мир природы</h3>
+        <p class="game-card__desc">Узнай животных и явления природы.</p>
+        <div class="game-card__tag">Окружающий мир</div>
+        <div class="game-card__stars" data-stars-for="nature">☆☆☆</div>
+        <button class="game-card__btn">Играть →</button>
+      </div>
+ 
+      <div class="game-card" data-game="memory" data-accent="yellow" onclick="openLevelSelect('memory')">
+        <div class="game-card__color-bar"></div>
+        <div class="game-card__emoji">🧩</div>
+        <h3 class="game-card__title">Память</h3>
+        <p class="game-card__desc">Найди все одинаковые пары!</p>
+        <div class="game-card__tag">Логика</div>
+        <div class="game-card__stars" data-stars-for="memory">☆☆☆</div>
+        <button class="game-card__btn">Играть →</button>
+      </div>
+ 
+      <div class="game-card" data-game="spelling" data-accent="blue" onclick="openLevelSelect('spelling')">
+        <div class="game-card__color-bar"></div>
+        <div class="game-card__emoji">✏️</div>
+        <h3 class="game-card__title">Собери слово</h3>
+        <p class="game-card__desc">Расставь буквы по местам.</p>
+        <div class="game-card__tag">Русский язык</div>
+        <div class="game-card__stars" data-stars-for="spelling">☆☆☆</div>
+        <button class="game-card__btn">Играть →</button>
+      </div>
+ 
+      <div class="game-card" data-game="english" data-accent="rose" onclick="openLevelSelect('english')">
+        <div class="game-card__color-bar"></div>
+        <div class="game-card__emoji">🔡</div>
+        <h3 class="game-card__title">English Time</h3>
+        <p class="game-card__desc">Учи первые английские слова.</p>
+        <div class="game-card__tag">Английский</div>
+        <div class="game-card__stars" data-stars-for="english">☆☆☆</div>
+        <button class="game-card__btn">Играть →</button>
+      </div>
+ 
+      <div class="game-card" data-game="clock" data-accent="teal" onclick="openLevelSelect('clock')">
+        <div class="game-card__color-bar"></div>
+        <div class="game-card__emoji">🕐</div>
+        <h3 class="game-card__title">Который час?</h3>
+        <p class="game-card__desc">Учись определять время по часам.</p>
+        <div class="game-card__tag">Математика</div>
+        <div class="game-card__stars" data-stars-for="clock">☆☆☆</div>
+        <button class="game-card__btn">Играть →</button>
+      </div>
+ 
+      <div class="game-card" data-game="logic" data-accent="orange" onclick="openLevelSelect('logic')">
+        <div class="game-card__color-bar"></div>
+        <div class="game-card__emoji">🧠</div>
+        <h3 class="game-card__title">Найди лишнее</h3>
+        <p class="game-card__desc">Найди предмет, который не подходит.</p>
+        <div class="game-card__tag">Логика</div>
+        <div class="game-card__stars" data-stars-for="logic">☆☆☆</div>
+        <button class="game-card__btn">Играть →</button>
+      </div>
+ 
+    </div>
+  </section>
+ 
+  <!-- PROGRESS -->
+  <section id="progress" class="progress-section">
+    <div class="progress-inner">
+      <h2 class="section-title section-title--light">Твои успехи</h2>
+      <div class="progress-grid" id="progress-grid"></div>
+      <button class="btn btn--ghost" id="reset-progress-btn" onclick="resetProgress()">Сбросить прогресс</button>
+    </div>
+  </section>
+ 
+  <!-- ============ OVERLAY (level select + games) ============ -->
+  <div id="game-overlay" class="overlay" onclick="closeGame(event)">
+ 
+    <!-- LEVEL SELECT MODAL (shared by all games) -->
+    <div id="level-select-modal" class="game-modal level-modal">
+      <button class="modal__close" onclick="closeGame()">✕</button>
+      <div class="modal__header" id="level-header">
+        <div class="modal__icon" id="level-icon">🎮</div>
+        <h2 id="level-title">Игра</h2>
+        <p>Выбери уровень сложности</p>
+      </div>
+      <div class="modal__body">
+        <div class="level-list" id="level-list"></div>
+      </div>
+    </div>
+ 
+    <!-- LETTERS GAME -->
+    <div id="game-letters" class="game-modal">
+      <button class="modal__close" onclick="closeGame()">✕</button>
+      <div class="modal__header" data-accent="coral">
+        <div class="modal__icon">🔤</div>
+        <h2>Буква дня</h2>
+        <p id="letters-level-label">Уровень 1</p>
+      </div>
+      <div class="modal__body">
+        <div class="progress-track"><div class="progress-track__fill" id="letters-progress"></div></div>
+        <div id="letters-score" class="score-bar">
+          <span>⭐ Очки: <strong id="l-score">0</strong></span>
+          <span>❓ Вопрос: <strong id="l-q">1</strong>/<span id="l-total">8</span></span>
+        </div>
+        <div id="letters-content" class="letters-content">
+          <div class="word-display" id="word-display"></div>
+          <p class="game-hint">Выбери правильную букву:</p>
+          <div class="options-grid" id="letter-options"></div>
+          <div id="letters-feedback" class="feedback"></div>
+        </div>
+        <div id="letters-result" class="result-screen hidden"></div>
+      </div>
+    </div>
+ 
+    <!-- MATH GAME -->
+    <div id="game-math" class="game-modal">
+      <button class="modal__close" onclick="closeGame()">✕</button>
+      <div class="modal__header" data-accent="purple">
+        <div class="modal__icon">🔢</div>
+        <h2>Считай-ка</h2>
+        <p id="math-level-label">Уровень 1</p>
+      </div>
+      <div class="modal__body">
+        <div class="progress-track"><div class="progress-track__fill" id="math-progress"></div></div>
+        <div id="math-score" class="score-bar">
+          <span>⭐ Очки: <strong id="m-score">0</strong></span>
+          <span>⏱ <strong id="m-timer">30</strong>с</span>
+        </div>
+        <div id="math-content" class="math-content">
+          <div class="math-problem" id="math-problem"></div>
+          <div class="math-options" id="math-options"></div>
+          <div id="math-feedback" class="feedback"></div>
+        </div>
+        <div id="math-result" class="result-screen hidden"></div>
+      </div>
+    </div>
+ 
+    <!-- NATURE GAME -->
+    <div id="game-nature" class="game-modal">
+      <button class="modal__close" onclick="closeGame()">✕</button>
+      <div class="modal__header" data-accent="mint">
+        <div class="modal__icon">🌿</div>
+        <h2>Мир природы</h2>
+        <p id="nature-level-label">Уровень 1</p>
+      </div>
+      <div class="modal__body">
+        <div class="progress-track"><div class="progress-track__fill" id="nature-progress"></div></div>
+        <div id="nature-score" class="score-bar">
+          <span>⭐ Очки: <strong id="n-score">0</strong></span>
+          <span>❓ Вопрос: <strong id="n-q">1</strong>/<span id="n-total">6</span></span>
+        </div>
+        <div id="nature-content" class="nature-content">
+          <div class="nature-emoji" id="nature-emoji"></div>
+          <p class="nature-question" id="nature-question"></p>
+          <div class="options-grid" id="nature-options"></div>
+          <div id="nature-feedback" class="feedback"></div>
+        </div>
+        <div id="nature-result" class="result-screen hidden"></div>
+      </div>
+    </div>
+ 
+    <!-- MEMORY GAME -->
+    <div id="game-memory" class="game-modal game-modal--wide">
+      <button class="modal__close" onclick="closeGame()">✕</button>
+      <div class="modal__header" data-accent="yellow">
+        <div class="modal__icon">🧩</div>
+        <h2>Память</h2>
+        <p id="memory-level-label">Уровень 1</p>
+      </div>
+      <div class="modal__body">
+        <div id="memory-score" class="score-bar">
+          <span>🎯 Пары: <strong id="mem-pairs">0</strong>/<span id="mem-total">6</span></span>
+          <span>🔄 Ходы: <strong id="mem-moves">0</strong></span>
+        </div>
+        <div id="memory-grid" class="memory-grid"></div>
+        <div id="memory-result" class="result-screen hidden"></div>
+      </div>
+    </div>
+ 
+    <!-- SPELLING GAME -->
+    <div id="game-spelling" class="game-modal">
+      <button class="modal__close" onclick="closeGame()">✕</button>
+      <div class="modal__header" data-accent="blue">
+        <div class="modal__icon">✏️</div>
+        <h2>Собери слово</h2>
+        <p id="spelling-level-label">Уровень 1</p>
+      </div>
+      <div class="modal__body">
+        <div class="progress-track"><div class="progress-track__fill" id="spelling-progress"></div></div>
+        <div id="spelling-score" class="score-bar">
+          <span>⭐ Очки: <strong id="sp-score">0</strong></span>
+          <span>❓ Слово: <strong id="sp-q">1</strong>/<span id="sp-total">6</span></span>
+        </div>
+        <div id="spelling-content" class="spelling-content">
+          <div class="spelling-emoji" id="spelling-emoji"></div>
+          <div class="spelling-slots" id="spelling-slots"></div>
+          <div class="spelling-letters" id="spelling-letters"></div>
+          <button class="btn btn--small" id="spelling-clear" onclick="clearSpelling()">Очистить</button>
+          <div id="spelling-feedback" class="feedback"></div>
+        </div>
+        <div id="spelling-result" class="result-screen hidden"></div>
+      </div>
+    </div>
+ 
+    <!-- ENGLISH GAME -->
+    <div id="game-english" class="game-modal">
+      <button class="modal__close" onclick="closeGame()">✕</button>
+      <div class="modal__header" data-accent="rose">
+        <div class="modal__icon">🔡</div>
+        <h2>English Time</h2>
+        <p id="english-level-label">Уровень 1</p>
+      </div>
+      <div class="modal__body">
+        <div class="progress-track"><div class="progress-track__fill" id="english-progress"></div></div>
+        <div id="english-score" class="score-bar">
+          <span>⭐ Очки: <strong id="e-score">0</strong></span>
+          <span>❓ Вопрос: <strong id="e-q">1</strong>/<span id="e-total">8</span></span>
+        </div>
+        <div id="english-content" class="nature-content">
+          <div class="nature-emoji" id="english-emoji"></div>
+          <p class="nature-question" id="english-question"></p>
+          <div class="options-grid" id="english-options"></div>
+          <div id="english-feedback" class="feedback"></div>
+        </div>
+        <div id="english-result" class="result-screen hidden"></div>
+      </div>
+    </div>
+ 
+    <!-- CLOCK GAME -->
+    <div id="game-clock" class="game-modal">
+      <button class="modal__close" onclick="closeGame()">✕</button>
+      <div class="modal__header" data-accent="teal">
+        <div class="modal__icon">🕐</div>
+        <h2>Который час?</h2>
+        <p id="clock-level-label">Уровень 1</p>
+      </div>
+      <div class="modal__body">
+        <div class="progress-track"><div class="progress-track__fill" id="clock-progress"></div></div>
+        <div id="clock-score" class="score-bar">
+          <span>⭐ Очки: <strong id="c-score">0</strong></span>
+          <span>❓ Вопрос: <strong id="c-q">1</strong>/<span id="c-total">6</span></span>
+        </div>
+        <div id="clock-content" class="clock-content">
+          <div class="clock-face-wrap" id="clock-face-wrap"></div>
+          <p class="game-hint">Сколько сейчас времени?</p>
+          <div class="options-grid" id="clock-options"></div>
+          <div id="clock-feedback" class="feedback"></div>
+        </div>
+        <div id="clock-result" class="result-screen hidden"></div>
+      </div>
+    </div>
+ 
+    <!-- LOGIC GAME -->
+    <div id="game-logic" class="game-modal">
+      <button class="modal__close" onclick="closeGame()">✕</button>
+      <div class="modal__header" data-accent="orange">
+        <div class="modal__icon">🧠</div>
+        <h2>Найди лишнее</h2>
+        <p id="logic-level-label">Уровень 1</p>
+      </div>
+      <div class="modal__body">
+        <div class="progress-track"><div class="progress-track__fill" id="logic-progress"></div></div>
+        <div id="logic-score" class="score-bar">
+          <span>⭐ Очки: <strong id="lg-score">0</strong></span>
+          <span>❓ Вопрос: <strong id="lg-q">1</strong>/<span id="lg-total">6</span></span>
+        </div>
+        <div id="logic-content" class="logic-content">
+          <p class="game-hint" id="logic-hint">Какой предмет здесь лишний?</p>
+          <div class="logic-grid" id="logic-grid"></div>
+          <div id="logic-feedback" class="feedback"></div>
+        </div>
+        <div id="logic-result" class="result-screen hidden"></div>
+      </div>
+    </div>
+ 
+  </div>
+ 
+  <!-- confetti canvas layer -->
+  <canvas id="confetti-canvas"></canvas>
+ 
+  <!-- ABOUT -->
+  <section id="about" class="about-section">
+    <div class="about-inner">
+      <div class="about-text">
+        <span class="section-eyebrow section-eyebrow--light">Почему мы</span>
+        <h2>Почему УчиКа?</h2>
+        <ul class="about-list">
+          <li><span class="about-list__icon">🎮</span> 8 игр вместо скучных упражнений</li>
+          <li><span class="about-list__icon">📈</span> 3 уровня сложности в каждой игре</li>
+          <li><span class="about-list__icon">🏆</span> Звёзды и прогресс мотивируют учиться</li>
+          <li><span class="about-list__icon">🔒</span> Безопасно и без рекламы</li>
+        </ul>
+      </div>
+      <div class="about-mascot">🦉</div>
+    </div>
+  </section>
+ 
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="logo">
+        <span class="logo__icon">🦉</span>
+        <span class="logo__text">УчиКа</span>
+      </div>
+      <p class="footer__copy">Сделано с ❤️ для маленьких учеников</p>
+    </div>
+  </footer>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
